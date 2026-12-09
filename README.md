@@ -6,6 +6,16 @@
 
 <br/>
 
+<img src="./assets/stats.svg" alt="Dexter's GitHub Stats" width="400"/>
+
+<br/>
+
+## 🌱 CONTRIBUTIONS
+
+<img src="./assets/contrib.svg" alt="GitHub contributions in the last year" width="100%"/>
+
+<br/>
+
 ## 🕹️ PLAYER CARD
 
 | | |
@@ -17,9 +27,7 @@
 | **SIDE QUEST** | 🏄 Surfing · 🛹 Skateboarding · 🏊 Swimming · 🏃 Running |
 <br/>
 
-## 🌱 CONTRIBUTIONS
-
-<img src="./assets/contrib.svg" alt="GitHub contributions in the last year" width="100%"/>
+<img src="./assets/langs.svg" alt="Top Languages" width="400"/>
 
 <br/>
 
