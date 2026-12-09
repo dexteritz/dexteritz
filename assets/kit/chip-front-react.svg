@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="32" viewBox="0 0 102 32" role="img" aria-label="REACT" shape-rendering="crispEdges">
+<style>
+.blink{animation:blink 1.1s steps(1,end) infinite}
+@keyframes blink{50%{opacity:0}}
+.seg{animation:segon 3s steps(2,end) infinite}
+@keyframes segon{0%{opacity:.3}8%{opacity:1}}
+.drift{animation:drift 2.8s linear infinite}
+@keyframes drift{from{transform:translateX(-240px)}to{transform:translateX(1100px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<polygon points="8.5,0.5 101.5,0.5 101.5,23.5 93.5,31.5 0.5,31.5 0.5,8.5" fill="#070a14" stroke="#232c4e" stroke-width="1"/><rect x="12" y="12" width="8" height="8" fill="#22d3ee"/><path d="M30 9h8v2h-8zM30 11h2v2h-2zM38 11h2v2h-2zM30 13h2v2h-2zM38 13h2v2h-2zM30 15h8v2h-8zM30 17h2v2h-2zM34 17h2v2h-2zM30 19h2v2h-2zM36 19h2v2h-2zM30 21h2v2h-2zM38 21h2v2h-2zM42 9h10v2h-10zM42 11h2v2h-2zM42 13h2v2h-2zM42 15h8v2h-8zM42 17h2v2h-2zM42 19h2v2h-2zM42 21h10v2h-10zM56 9h6v2h-6zM54 11h2v2h-2zM62 11h2v2h-2zM54 13h2v2h-2zM62 13h2v2h-2zM54 15h10v2h-10zM54 17h2v2h-2zM62 17h2v2h-2zM54 19h2v2h-2zM62 19h2v2h-2zM54 21h2v2h-2zM62 21h2v2h-2zM68 9h8v2h-8zM66 11h2v2h-2zM66 13h2v2h-2zM66 15h2v2h-2zM66 17h2v2h-2zM66 19h2v2h-2zM68 21h8v2h-8zM78 9h10v2h-10zM82 11h2v2h-2zM82 13h2v2h-2zM82 15h2v2h-2zM82 17h2v2h-2zM82 19h2v2h-2zM82 21h2v2h-2z" fill="#f4f6fb"/>
+</svg>

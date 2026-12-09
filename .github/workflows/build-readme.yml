@@ -29,12 +29,12 @@ jobs:
         run: python3 scripts/gen_stats.py "${{ github.repository_owner }}"
       - name: Commit if changed
         run: |
-          if [ -z "$(git status --porcelain -- README.md assets)" ]; then
+          if [ -z "$(git status --porcelain -- README.md DESIGN.md assets)" ]; then
             echo "nothing to commit"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add README.md assets
+            git add README.md DESIGN.md assets
             git commit -m "chore: rebuild README and stats"
             git push
           fi

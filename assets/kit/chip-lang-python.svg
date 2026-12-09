@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="114" height="32" viewBox="0 0 114 32" role="img" aria-label="PYTHON" shape-rendering="crispEdges">
+<style>
+.blink{animation:blink 1.1s steps(1,end) infinite}
+@keyframes blink{50%{opacity:0}}
+.seg{animation:segon 3s steps(2,end) infinite}
+@keyframes segon{0%{opacity:.3}8%{opacity:1}}
+.drift{animation:drift 2.8s linear infinite}
+@keyframes drift{from{transform:translateX(-240px)}to{transform:translateX(1100px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<polygon points="8.5,0.5 113.5,0.5 113.5,23.5 105.5,31.5 0.5,31.5 0.5,8.5" fill="#070a14" stroke="#232c4e" stroke-width="1"/><rect x="12" y="12" width="8" height="8" fill="#c6ff3d"/><path d="M30 9h8v2h-8zM30 11h2v2h-2zM38 11h2v2h-2zM30 13h2v2h-2zM38 13h2v2h-2zM30 15h8v2h-8zM30 17h2v2h-2zM30 19h2v2h-2zM30 21h2v2h-2zM42 9h2v2h-2zM50 9h2v2h-2zM42 11h2v2h-2zM50 11h2v2h-2zM44 13h2v2h-2zM48 13h2v2h-2zM46 15h2v2h-2zM46 17h2v2h-2zM46 19h2v2h-2zM46 21h2v2h-2zM54 9h10v2h-10zM58 11h2v2h-2zM58 13h2v2h-2zM58 15h2v2h-2zM58 17h2v2h-2zM58 19h2v2h-2zM58 21h2v2h-2zM66 9h2v2h-2zM74 9h2v2h-2zM66 11h2v2h-2zM74 11h2v2h-2zM66 13h2v2h-2zM74 13h2v2h-2zM66 15h10v2h-10zM66 17h2v2h-2zM74 17h2v2h-2zM66 19h2v2h-2zM74 19h2v2h-2zM66 21h2v2h-2zM74 21h2v2h-2zM80 9h6v2h-6zM78 11h2v2h-2zM86 11h2v2h-2zM78 13h2v2h-2zM86 13h2v2h-2zM78 15h2v2h-2zM86 15h2v2h-2zM78 17h2v2h-2zM86 17h2v2h-2zM78 19h2v2h-2zM86 19h2v2h-2zM80 21h6v2h-6zM90 9h2v2h-2zM98 9h2v2h-2zM90 11h4v2h-4zM98 11h2v2h-2zM90 13h2v2h-2zM94 13h2v2h-2zM98 13h2v2h-2zM90 15h2v2h-2zM96 15h4v2h-4zM90 17h2v2h-2zM98 17h2v2h-2zM90 19h2v2h-2zM98 19h2v2h-2zM90 21h2v2h-2zM98 21h2v2h-2z" fill="#f4f6fb"/>
+</svg>

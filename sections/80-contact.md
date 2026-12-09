@@ -1,16 +1,8 @@
-## 📡 CONTINUE?
-
 <div align="center">
-
-[![GitHub](https://img.shields.io/badge/GITHUB-0a0e1a?style=for-the-badge&logo=github&logoColor=white&labelColor=c6ff3d)](https://github.com/Dolmaeng)
+<img src="./assets/kit/btn-press-start-to-collab.svg" alt="PRESS START TO COLLAB">
+</div>
 
 <!--
-연락처 추가할 때 아래 뱃지를 위 GitHub 뱃지 밑에 붙여넣고 주소만 바꾸기
-[![Blog](https://img.shields.io/badge/BLOG-0a0e1a?style=for-the-badge&logoColor=white&labelColor=ff6b35)](https://YOUR_BLOG_URL)
-[![Mail](https://img.shields.io/badge/MAIL-0a0e1a?style=for-the-badge&logo=gmail&logoColor=white&labelColor=22d3ee)](mailto:YOUR_EMAIL)
-[![LinkedIn](https://img.shields.io/badge/LINKEDIN-0a0e1a?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=c6ff3d)](https://linkedin.com/in/YOUR_ID)
+연락처 추가할 때: a 태그로 감싼 btn 키트를 위 버튼 옆에 넣기
+  예) a href="mailto:주소" 안에 src="./assets/kit/btn-mail.svg" alt="MAIL" 인 img
 -->
-
-<sub>▶ PRESS START TO COLLAB ◀</sub>
-
-</div>

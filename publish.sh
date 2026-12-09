@@ -16,4 +16,4 @@ git commit -q -m "$msg"
 # (생성 파일은 push 후 Actions 가 다시 만들어 주므로 안전)
 git pull --rebase -X theirs -q
 git push -q
-echo "배포 완료: https://github.com/Dolmaeng"
+echo "배포 완료: https://github.com/dexteritz"

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="40" viewBox="0 0 64 40" role="img" aria-label="#f4f6fb" shape-rendering="crispEdges">
+<style>
+.blink{animation:blink 1.1s steps(1,end) infinite}
+@keyframes blink{50%{opacity:0}}
+.seg{animation:segon 3s steps(2,end) infinite}
+@keyframes segon{0%{opacity:.3}8%{opacity:1}}
+.drift{animation:drift 2.8s linear infinite}
+@keyframes drift{from{transform:translateX(-240px)}to{transform:translateX(1100px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<polygon points="8.5,0.5 63.5,0.5 63.5,31.5 55.5,39.5 0.5,39.5 0.5,8.5" fill="#f4f6fb" stroke="#232c4e" stroke-width="1"/>
+</svg>

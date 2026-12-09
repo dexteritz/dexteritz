@@ -1,83 +1,84 @@
 <div align="center">
-
-<img src="./assets/header.svg" alt="PLAYER 1 DEXTER — Build. Break. Rematch." width="100%"/>
-
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/header-m.svg">
+  <img src="./assets/header.svg" alt="DEXTER — Build. Break. Rematch." width="100%">
+</picture>
 </div>
 
 <br/>
 
-<img src="./assets/stats.svg" alt="Dexter's GitHub Stats" width="100%"/>
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/stats-m.svg">
+  <img src="./assets/stats.svg" alt="Dexter's GitHub Stats" width="100%">
+</picture>
 
 <br/>
 
-## 🕹️ PLAYER CARD
+<img src="./assets/kit/title-02-player-card.svg" alt="PLAYER CARD" height="38">
 
 | | |
 |---|---|
-| **NAME** | Dexter |
-| **CLASS** | Full-stack Ranger (Web · App · Chrome Extension) |
-| **HOME BASE** | 📍 Seoul |
-| **MAIN QUEST** | 내 X 타임라인을 안전하게 청소하는 크롬 확장 **tweet-sweep-2** 🔒 |
-| **SIDE QUEST** | 🏄 Surfing · 🛹 Skateboarding · 🏊 Swimming · 🏃 Running |
-<br/>
-
-<img src="./assets/langs.svg" alt="Top Languages" width="400"/>
+| <img src="./assets/kit/label-name.svg" alt="NAME"> | **Dexter** |
+| <img src="./assets/kit/label-class.svg" alt="CLASS"> | Full-stack Ranger (Web · App · Chrome Extension) |
+| <img src="./assets/kit/label-home-base.svg" alt="HOME BASE"> | Seoul |
+| <img src="./assets/kit/label-main-quest.svg" alt="MAIN QUEST"> | 내 X 타임라인을 안전하게 청소하는 크롬 확장 **tweet-sweep-2** <img src="./assets/kit/tag-private.svg" alt="PRIVATE"> |
+| <img src="./assets/kit/label-side-quest.svg" alt="SIDE QUEST"> | <img src="./assets/kit/chip-sport-surfing.svg" alt="Surfing"> <img src="./assets/kit/chip-sport-skateboarding.svg" alt="Skateboarding"> <img src="./assets/kit/chip-sport-swimming.svg" alt="Swimming"> <img src="./assets/kit/chip-sport-running.svg" alt="Running"> |
 
 <br/>
 
-## 🎒 LOADOUT
-
-**Languages**<br/>
-![TypeScript](https://img.shields.io/badge/TypeScript-0a0e1a?style=for-the-badge&logo=typescript&logoColor=22d3ee)
-![Java](https://img.shields.io/badge/Java-0a0e1a?style=for-the-badge&logo=openjdk&logoColor=ff6b35)
-![Python](https://img.shields.io/badge/Python-0a0e1a?style=for-the-badge&logo=python&logoColor=ff6b35)
-![Dart](https://img.shields.io/badge/Dart-0a0e1a?style=for-the-badge&logo=dart&logoColor=22d3ee)
-
-**Frontend**<br/>
-![React](https://img.shields.io/badge/React-0a0e1a?style=for-the-badge&logo=react&logoColor=c6ff3d)
-![Next.js](https://img.shields.io/badge/Next.js-0a0e1a?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-0a0e1a?style=for-the-badge&logo=tailwindcss&logoColor=22d3ee)
-![Flutter](https://img.shields.io/badge/Flutter-0a0e1a?style=for-the-badge&logo=flutter&logoColor=22d3ee)
-
-**Backend / DB**<br/>
-![Spring](https://img.shields.io/badge/Spring-0a0e1a?style=for-the-badge&logo=spring&logoColor=c6ff3d)
-![Supabase](https://img.shields.io/badge/Supabase-0a0e1a?style=for-the-badge&logo=supabase&logoColor=c6ff3d)
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/langs-m.svg">
+  <img src="./assets/langs.svg" alt="Top Languages" width="100%">
+</picture>
 
 <br/>
 
-## 🗺️ QUEST LOG
+<img src="./assets/kit/title-04-loadout.svg" alt="LOADOUT" height="38">
 
-| 퀘스트 | 설명 | 상태 |
+<img src="./assets/kit/label-languages.svg" alt="LANGUAGES"><br>
+<img src="./assets/kit/chip-lang-typescript.svg" alt="TypeScript">
+<img src="./assets/kit/chip-lang-java.svg" alt="Java">
+<img src="./assets/kit/chip-lang-python.svg" alt="Python">
+<img src="./assets/kit/chip-lang-dart.svg" alt="Dart">
+
+<img src="./assets/kit/label-frontend.svg" alt="FRONTEND"><br>
+<img src="./assets/kit/chip-front-react.svg" alt="React">
+<img src="./assets/kit/chip-front-nextjs.svg" alt="Next.js">
+<img src="./assets/kit/chip-front-tailwind.svg" alt="Tailwind">
+<img src="./assets/kit/chip-front-flutter.svg" alt="Flutter">
+
+<img src="./assets/kit/label-backend-db.svg" alt="BACKEND / DB"><br>
+<img src="./assets/kit/chip-back-spring.svg" alt="Spring">
+<img src="./assets/kit/chip-back-supabase.svg" alt="Supabase">
+
+<br/>
+
+<img src="./assets/kit/title-05-quest-log.svg" alt="QUEST LOG" height="38">
+
+| <img src="./assets/kit/label-quest.svg" alt="QUEST"> | <img src="./assets/kit/label-info.svg" alt="INFO"> | <img src="./assets/kit/label-status.svg" alt="STATUS"> |
 |---|---|---|
-| **tweet-sweep-2** 🔒 | 로그인 세션 안에서 내 X 게시물을 사람보다 느리게 지워주는 개인용 Chrome 확장 (MV3) | 🟢 진행 중 |
-| [**archive-viewer**](https://github.com/Dolmaeng/archive-viewer) | X 아카이브 zip을 인터넷 없이 브라우저만으로 타임라인처럼 보는 오프라인 뷰어 | 🏆 클리어 |
-| [**composer-love-game**](https://github.com/Dolmaeng/composer-love-game) | Next.js + Tailwind로 만든 게임 | 🎮 플레이 가능 |
-<br/>
-
-## 🏅 TRAINING LOG
-
-- 🏄 **Surfing**
-- 🛹 **Skateboarding**
-- 🏊 **Swimming**
-- 🏃 **Running**
-
-<!-- 기록이 생기면 여기에 추가 (예: 🥇 대회/완주/신기록, 🎯 올해 목표) -->
+| **tweet-sweep-2** | 로그인 세션 안에서 내 X 게시물을 사람보다 느리게 지워주는 개인용 Chrome 확장 (MV3) | <img src="./assets/kit/tag-in-progress.svg" alt="IN PROGRESS"> <img src="./assets/kit/tag-private.svg" alt="PRIVATE"> |
+| [**archive-viewer**](https://github.com/dexteritz/archive-viewer) | X 아카이브 zip을 인터넷 없이 브라우저만으로 타임라인처럼 보는 오프라인 뷰어 | <img src="./assets/kit/tag-clear.svg" alt="CLEAR"> |
+| [**composer-love-game**](https://github.com/dexteritz/composer-love-game) | Next.js + Tailwind로 만든 게임 | <img src="./assets/kit/tag-playable.svg" alt="PLAYABLE"> |
 
 <br/>
 
-## 📡 CONTINUE?
+<img src="./assets/kit/title-06-training-log.svg" alt="TRAINING LOG" height="38">
+
+<img src="./assets/kit/chip-sport-surfing.svg" alt="Surfing">
+<img src="./assets/kit/chip-sport-skateboarding.svg" alt="Skateboarding">
+<img src="./assets/kit/chip-sport-swimming.svg" alt="Swimming">
+<img src="./assets/kit/chip-sport-running.svg" alt="Running">
+
+<!-- 기록이 생기면 여기에 추가 (예: 대회/완주/신기록, 올해 목표) -->
+
+<br/>
 
 <div align="center">
-
-[![GitHub](https://img.shields.io/badge/GITHUB-0a0e1a?style=for-the-badge&logo=github&logoColor=white&labelColor=c6ff3d)](https://github.com/Dolmaeng)
+<img src="./assets/kit/btn-press-start-to-collab.svg" alt="PRESS START TO COLLAB">
+</div>
 
 <!--
-연락처 추가할 때 아래 뱃지를 위 GitHub 뱃지 밑에 붙여넣고 주소만 바꾸기
-[![Blog](https://img.shields.io/badge/BLOG-0a0e1a?style=for-the-badge&logoColor=white&labelColor=ff6b35)](https://YOUR_BLOG_URL)
-[![Mail](https://img.shields.io/badge/MAIL-0a0e1a?style=for-the-badge&logo=gmail&logoColor=white&labelColor=22d3ee)](mailto:YOUR_EMAIL)
-[![LinkedIn](https://img.shields.io/badge/LINKEDIN-0a0e1a?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=c6ff3d)](https://linkedin.com/in/YOUR_ID)
+연락처 추가할 때: a 태그로 감싼 btn 키트를 위 버튼 옆에 넣기
+  예) a href="mailto:주소" 안에 src="./assets/kit/btn-mail.svg" alt="MAIL" 인 img
 -->
-
-<sub>▶ PRESS START TO COLLAB ◀</sub>
-
-</div>

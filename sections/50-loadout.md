@@ -1,17 +1,17 @@
-## 🎒 LOADOUT
+<img src="./assets/kit/title-04-loadout.svg" alt="LOADOUT" height="38">
 
-**Languages**<br/>
-![TypeScript](https://img.shields.io/badge/TypeScript-0a0e1a?style=for-the-badge&logo=typescript&logoColor=22d3ee)
-![Java](https://img.shields.io/badge/Java-0a0e1a?style=for-the-badge&logo=openjdk&logoColor=ff6b35)
-![Python](https://img.shields.io/badge/Python-0a0e1a?style=for-the-badge&logo=python&logoColor=ff6b35)
-![Dart](https://img.shields.io/badge/Dart-0a0e1a?style=for-the-badge&logo=dart&logoColor=22d3ee)
+<img src="./assets/kit/label-languages.svg" alt="LANGUAGES"><br>
+<img src="./assets/kit/chip-lang-typescript.svg" alt="TypeScript">
+<img src="./assets/kit/chip-lang-java.svg" alt="Java">
+<img src="./assets/kit/chip-lang-python.svg" alt="Python">
+<img src="./assets/kit/chip-lang-dart.svg" alt="Dart">
 
-**Frontend**<br/>
-![React](https://img.shields.io/badge/React-0a0e1a?style=for-the-badge&logo=react&logoColor=c6ff3d)
-![Next.js](https://img.shields.io/badge/Next.js-0a0e1a?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-0a0e1a?style=for-the-badge&logo=tailwindcss&logoColor=22d3ee)
-![Flutter](https://img.shields.io/badge/Flutter-0a0e1a?style=for-the-badge&logo=flutter&logoColor=22d3ee)
+<img src="./assets/kit/label-frontend.svg" alt="FRONTEND"><br>
+<img src="./assets/kit/chip-front-react.svg" alt="React">
+<img src="./assets/kit/chip-front-nextjs.svg" alt="Next.js">
+<img src="./assets/kit/chip-front-tailwind.svg" alt="Tailwind">
+<img src="./assets/kit/chip-front-flutter.svg" alt="Flutter">
 
-**Backend / DB**<br/>
-![Spring](https://img.shields.io/badge/Spring-0a0e1a?style=for-the-badge&logo=spring&logoColor=c6ff3d)
-![Supabase](https://img.shields.io/badge/Supabase-0a0e1a?style=for-the-badge&logo=supabase&logoColor=c6ff3d)
+<img src="./assets/kit/label-backend-db.svg" alt="BACKEND / DB"><br>
+<img src="./assets/kit/chip-back-spring.svg" alt="Spring">
+<img src="./assets/kit/chip-back-supabase.svg" alt="Supabase">

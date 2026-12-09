@@ -1,37 +1,36 @@
 #!/usr/bin/env python3
-"""GitHub 카드 SVG 2장을 직접 만든다.
+"""GitHub 데이터 카드 (디자인 시스템: scripts/design.py)
 
-  assets/stats.svg : "Dexter's GitHub Stats" (숫자 + 최근 1년 잔디를 한 카드에)
-  assets/langs.svg : Top Languages
+  assets/stats.svg / stats-m.svg : DEXTER'S GITHUB STATS (숫자 + 최근 잔디)
+  assets/langs.svg / langs-m.svg : TOP LANGUAGES
 
 외부 서비스 없이 `gh api graphql` 만 쓴다. (로컬: gh 로그인 / Actions: GH_TOKEN)
 사용법: python3 scripts/gen_stats.py [GITHUB_LOGIN]
 """
-import html
+from __future__ import annotations
+
 import json
 import subprocess
 import sys
 from datetime import date
 from pathlib import Path
 
-LOGIN = sys.argv[1] if len(sys.argv) > 1 else "Dolmaeng"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from design import (CYAN, DIM, LIME, LINE, MUTED, ORANGE, WHITE, header_bar, n, panel,  # noqa: E402
+                    pixel_text, rect, svg_doc, text_width)
+
+LOGIN = sys.argv[1] if len(sys.argv) > 1 else "dexteritz"
 ROOT = Path(__file__).resolve().parent.parent
-DISPLAY_NAME = "Dexter"  # 카드 제목에 보이는 이름
-BG, BORDER, TITLE, TEXT, MUTED = "#0a0e1a", "#1f2a48", "#c6ff3d", "#ffffff", "#9ca3af"
-FONT = "'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif"
-# 노트북 출력물 용량 때문에 비율이 왜곡되는 언어는 제외
-EXCLUDE_LANGS = {"Jupyter Notebook"}
-# 잔디: 기여 없음 → 많음 (배너의 라임색 계열)
-LEVELS = {
-    "NONE": "#141b34",
+DISPLAY_NAME = "DEXTER"  # 카드 제목에 보이는 이름
+EXCLUDE_LANGS = {"Jupyter Notebook"}  # 노트북 출력물 용량 때문에 비율이 왜곡됨
+LEVEL_COLORS = {
+    "NONE": DIM,
     "FIRST_QUARTILE": "#3b5a1f",
     "SECOND_QUARTILE": "#6c9a25",
     "THIRD_QUARTILE": "#9fd32f",
-    "FOURTH_QUARTILE": "#c6ff3d",
+    "FOURTH_QUARTILE": LIME,
 }
-ORDER = list(LEVELS)
-CELL, PITCH = 11, 14
-MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 
 QUERY = """
 query($login: String!) {
@@ -67,115 +66,155 @@ def fetch():
     return json.loads(out)["data"]["user"]
 
 
-def svg(width, height, label, inner):
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(label)}">\n'
-        f'  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="8" fill="{BG}" stroke="{BORDER}"/>\n'
-        f'  <g font-family="{FONT}">\n{inner}\n  </g>\n</svg>\n'
-    )
+def dashed(x1, x2, y):
+    return f'<line x1="{n(x1)}" y1="{n(y)}" x2="{n(x2)}" y2="{n(y)}" stroke="{LINE}" stroke-width="2" stroke-dasharray="4 4"/>'
 
 
-def stats_svg(u):
+# ── stats + contribution grid ───────────────────────────────────────────
+def stats_svg(u, mobile: bool) -> str:
     c = u["contributionsCollection"]
     cal = c["contributionCalendar"]
-    weeks = cal["weeks"]
     stars = sum(r["stargazerCount"] for r in u["repositories"]["nodes"])
     items = [
-        ("Public Repos", u["repositories"]["totalCount"], "#22d3ee"),
-        ("Total Stars", stars, "#c6ff3d"),
-        ("Commits (last year)", c["totalCommitContributions"], "#ff6b35"),
-        ("Pull Requests", c["totalPullRequestContributions"], "#22d3ee"),
-        ("Issues", c["totalIssueContributions"], "#c6ff3d"),
+        ("PUBLIC REPOS", u["repositories"]["totalCount"], CYAN),
+        ("STARS", stars, LIME),
+        ("COMMITS 1Y", c["totalCommitContributions"], ORANGE),
+        ("PULL REQS", c["totalPullRequestContributions"], CYAN),
+        ("ISSUES", c["totalIssueContributions"], LIME),
     ]
+    title = f"{DISPLAY_NAME}'S GITHUB STATS"
 
-    left = 24
-    width = left * 2 + len(weeks) * PITCH - (PITCH - CELL)
-    inner_w = width - left * 2
-    col_w = inner_w / len(items)
-    parts = [f'    <text x="{left}" y="36" font-size="17" font-weight="700" fill="{TITLE}">'
-             f'{html.escape(DISPLAY_NAME)}&#x27;s GitHub Stats</text>']
+    if mobile:
+        w, cols, num_s, lab_s = 440, 3, 4.5, 1.25
+        rows_y = (78, 160)
+        div_y, mon_y, top, pitch, cell = 234, 252, 268, 14, 11
+        weeks = cal["weeks"][-26:]
+        foot_s = 1.5
+        parts = [header_bar(w, "01", title, None, 2)]
+    else:
+        w, cols, num_s, lab_s = 880, 5, 6, 1.5
+        rows_y = (80,)
+        div_y, mon_y, top, pitch, cell = 176, 196, 212, 15, 12
+        weeks = cal["weeks"]
+        foot_s = 2
+        parts = [header_bar(w, "01", title, "LAST 365 DAYS")]
 
-    # 숫자 5개 (가로 한 줄)
+    inner = w - 48
+    colw = inner / cols
     for i, (label, val, color) in enumerate(items):
-        x = left + i * col_w
-        parts.append(f'    <rect x="{x:.1f}" y="58" width="22" height="3" rx="1.5" fill="{color}"/>')
-        parts.append(f'    <text x="{x:.1f}" y="88" font-size="26" font-weight="700" fill="{TEXT}">{val:,}</text>')
-        parts.append(f'    <text x="{x:.1f}" y="108" font-size="12" fill="{MUTED}">{html.escape(label)}</text>')
+        r, cidx = divmod(i, cols)
+        x, y = 24 + cidx * colw, rows_y[r]
+        parts += [
+            rect(x, y, 28, 4, color),
+            pixel_text(f"{val:,}", x, y + 16, num_s, WHITE),
+            pixel_text(label, x, y + 16 + 7 * num_s + 10, lab_s, MUTED),
+        ]
+    parts.append(dashed(24, w - 24, div_y))
 
-    parts.append(f'    <line x1="{left}" y1="128" x2="{width - left}" y2="128" stroke="{BORDER}"/>')
-
-    # 잔디
-    top = 164
-    last_month = None
+    gw = len(weeks) * pitch - (pitch - cell)
+    left = (w - gw) / 2
+    last = None
     for wi, week in enumerate(weeks):
-        x = left + wi * PITCH
+        x = left + wi * pitch
         first = date.fromisoformat(week["contributionDays"][0]["date"])
-        if first.month != last_month:
-            if last_month is not None or wi == 0 or first.day <= 7:
-                parts.append(f'    <text x="{x}" y="{top - 10}" font-size="11" fill="{MUTED}">{MONTHS[first.month - 1]}</text>')
-            last_month = first.month
+        if first.month != last:
+            if last is not None or first.day <= 7:
+                parts.append(pixel_text(MONTHS[first.month - 1], x, mon_y, 1.25 if mobile else 1.5, MUTED))
+            last = first.month
         for d in week["contributionDays"]:
-            y = top + d["weekday"] * PITCH
             parts.append(
-                f'    <rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2" fill="{LEVELS[d["contributionLevel"]]}">'
-                f'<title>{d["date"]}: {d["contributionCount"]}</title></rect>'
+                f'<rect x="{n(x)}" y="{n(top + d["weekday"] * pitch)}" width="{cell}" height="{cell}" '
+                f'fill="{LEVEL_COLORS[d["contributionLevel"]]}"><title>{d["date"]}: {d["contributionCount"]}</title></rect>'
             )
 
-    grid_h = 7 * PITCH - (PITCH - CELL)
-    base = top + grid_h + 28
-    parts.append(
-        f'    <text x="{left}" y="{base}" font-size="12" fill="{MUTED}">'
-        f'<tspan font-weight="700" fill="{TEXT}">{cal["totalContributions"]:,}</tspan> contributions in the last year</text>'
-    )
-    lx = width - left - (len(ORDER) * PITCH + 62)
-    parts.append(f'    <text x="{lx}" y="{base}" font-size="11" fill="{MUTED}">Less</text>')
-    for i, lvl in enumerate(ORDER):
-        parts.append(f'    <rect x="{lx + 30 + i * PITCH}" y="{base - 10}" width="{CELL}" height="{CELL}" rx="2" fill="{LEVELS[lvl]}"/>')
-    parts.append(f'    <text x="{lx + 30 + len(ORDER) * PITCH + 4}" y="{base}" font-size="11" fill="{MUTED}">More</text>')
+    base = top + 7 * pitch - (pitch - cell) + 22
+    total = f'{cal["totalContributions"]:,}'
+    parts += [
+        pixel_text(total, left, base, foot_s, WHITE),
+        pixel_text(" CONTRIBUTIONS", left + text_width(total, foot_s), base, foot_s, MUTED),
+    ]
+    ls = 1.25 if mobile else 1.5
+    legend_w = text_width("LESS", ls) + 8 + 5 * pitch + 6 + text_width("MORE", ls)
+    lx = left + gw - legend_w
+    ly = base + (7 * foot_s - 7 * ls) / 2
+    parts.append(pixel_text("LESS", lx, ly, ls, MUTED))
+    sx = lx + text_width("LESS", ls) + 8
+    for i, col in enumerate(LEVEL_COLORS.values()):
+        parts.append(rect(sx + i * pitch, ly + 7 * ls / 2 - cell / 2, cell, cell, col))
+    parts.append(pixel_text("MORE", sx + 5 * pitch + 6 - (pitch - cell), ly, ls, MUTED))
 
-    return svg(width, base + 22, f"{DISPLAY_NAME}'s GitHub Stats", "\n".join(parts))
+    h = base + 7 * foot_s + 26
+    return svg_doc(w, h, f"{DISPLAY_NAME}'s GitHub Stats", panel(w, h) + "".join(parts))
 
 
-def langs_svg(u):
+# ── languages ───────────────────────────────────────────────────────────
+def lang_totals(u):
     totals, colors = {}, {}
     for r in u["repositories"]["nodes"]:
         for e in r["languages"]["edges"]:
-            n = e["node"]["name"]
-            if n in EXCLUDE_LANGS:
+            name = e["node"]["name"]
+            if name in EXCLUDE_LANGS:
                 continue
-            totals[n] = totals.get(n, 0) + e["size"]
-            colors[n] = e["node"]["color"] or "#8b949e"
+            totals[name] = totals.get(name, 0) + e["size"]
+            colors[name] = e["node"]["color"] or MUTED
     grand = sum(totals.values()) or 1
     top = sorted(totals.items(), key=lambda kv: -kv[1])[:8]
-    bar_w = 352
-    parts = [
-        f'    <text x="24" y="36" font-size="17" font-weight="700" fill="{TITLE}">Top Languages</text>',
-        f'    <clipPath id="bar"><rect x="24" y="52" width="{bar_w}" height="10" rx="5"/></clipPath>',
-        '    <g clip-path="url(#bar)">',
-    ]
-    x = 24.0
-    for name, size in top:
-        w = bar_w * size / grand
-        parts.append(f'      <rect x="{x:.2f}" y="52" width="{w:.2f}" height="10" fill="{colors[name]}"/>')
-        x += w
-    parts.append("    </g>")
-    for i, (name, size) in enumerate(top):
-        col, row = i % 2, i // 2
-        px, py = 24 + col * 180, 90 + row * 24
-        parts.append(f'    <circle cx="{px + 5}" cy="{py - 5}" r="5" fill="{colors[name]}"/>')
-        parts.append(f'    <text x="{px + 18}" y="{py}" font-size="13" fill="{TEXT}">{html.escape(name)} '
-                     f'<tspan fill="{MUTED}">{100 * size / grand:.1f}%</tspan></text>')
-    return svg(400, 190, "Top Languages", "\n".join(parts))
+    return [(name, size / grand, colors[name]) for name, size in top]
+
+
+def allocate(shares, slots):
+    """비율을 칸 수로 (최대 잔여 방식)."""
+    raw = [s * slots for s in shares]
+    got = [int(r) for r in raw]
+    for i in sorted(range(len(raw)), key=lambda i: raw[i] - got[i], reverse=True)[: slots - sum(got)]:
+        got[i] += 1
+    return got
+
+
+def langs_svg(u, mobile: bool) -> str:
+    langs = lang_totals(u)
+    other = max(0.0, 1 - sum(p for _, p, _ in langs))
+    if mobile:
+        w, segs, cols, ns, ps, row_h, list_y = 440, 24, 2, 1.5, 1.25, 30, 110
+        parts = [header_bar(w, "03", "TOP LANGUAGES", None, 2)]
+    else:
+        w, segs, cols, ns, ps, row_h, list_y = 880, 44, 4, 1.75, 1.5, 34, 116
+        parts = [header_bar(w, "03", "TOP LANGUAGES", "PUBLIC REPOS")]
+
+    inner = w - 48
+    gap = 2
+    sw = (inner - (segs - 1) * gap) / segs
+    counts = allocate([p for _, p, _ in langs] + [other], segs)
+    colors = [col for _, _, col in langs] + [DIM]
+    i = 0
+    for k, cnt in enumerate(counts):
+        for _ in range(cnt):
+            parts.append(rect(24 + i * (sw + gap), 72, sw, 16, colors[k],
+                              f' class="seg" style="animation-delay:{n(0.1 + i * 0.03)}s"'))
+            i += 1
+
+    colw = inner / cols
+    for idx, (name, pct, col) in enumerate(langs):
+        r, cidx = divmod(idx, cols)
+        x, y = 24 + cidx * colw, list_y + r * row_h
+        parts += [
+            rect(x, y + (7 * ns - 10) / 2, 10, 10, col),
+            pixel_text(name, x + 18, y, ns, WHITE),
+            pixel_text(f"{100 * pct:.1f}%", x + colw - 18, y + (7 * ns - 7 * ps) / 2, ps, MUTED, anchor="end"),
+        ]
+    rows = (len(langs) + cols - 1) // cols
+    h = list_y + rows * row_h + 14
+    return svg_doc(w, h, "Top Languages", panel(w, h) + "".join(parts))
 
 
 def main():
     u = fetch()
     assets = ROOT / "assets"
     assets.mkdir(exist_ok=True)
-    (assets / "stats.svg").write_text(stats_svg(u), encoding="utf-8")
-    (assets / "langs.svg").write_text(langs_svg(u), encoding="utf-8")
-    print("wrote assets/stats.svg, assets/langs.svg")
+    for mobile, suffix in ((False, ""), (True, "-m")):
+        (assets / f"stats{suffix}.svg").write_text(stats_svg(u, mobile), encoding="utf-8")
+        (assets / f"langs{suffix}.svg").write_text(langs_svg(u, mobile), encoding="utf-8")
+    print("wrote assets/stats(-m).svg, assets/langs(-m).svg")
 
 
 if __name__ == "__main__":
