@@ -25,8 +25,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from design import (CYAN, DEEP, DIM, GLYPHS, INK, LIME, LINE, MUTED, ORANGE, WHITE, minimi,  # noqa: E402
-                    minimi_css, n, pixel_text, plate, rect, sparkle, svg_doc, text_width)
+from design import (CYAN, DEEP, DIM, GLYPHS, INK, LIME, LINE, MUTED, ORANGE, WHITE,  # noqa: E402
+                    n, pixel_text, plate, rect, svg_doc, text_width)
 
 ROOT = Path(__file__).resolve().parent.parent
 KIT = ROOT / "assets" / "kit"
@@ -38,7 +38,6 @@ BANNER = {
     "title": "DEXTER",
     "tagline": "BUILD. BREAK. REMATCH.",
     "chip": "COMMITS ▲ NEVER STOP",
-    "bubble": "YO!",
     "sticker": "NO.09",
 }
 
@@ -146,10 +145,7 @@ def banner(mobile: bool) -> str:
         cx, cy, cw, chh, cs = 24, 226, 392, 40, 1.75
         stripes = [(330, 30, ORANGE, 1), (370, 10, LIME, 1), (388, 80, CYAN, 0.16)]
         slope, speed_y = 110, (276, 282)
-        ms, mx, my = 4, 360, 52            # 미니미
-        bub = (302, 46, 1.5)               # 말풍선 x, y, 글자크기
         stk = (214, 44, 1.5)               # 스티커
-        sparks = [(348, 132, 3, LIME, 0), (430, 60, 3, CYAN, 0.5), (336, 58, 2, WHITE, 0.3)]
     else:
         w, h, bar_h, hs = 880, 300, 36, 2
         ts, gap, tx, ty, sh = 14, 3, 40, 70, 14
@@ -159,10 +155,7 @@ def banner(mobile: bool) -> str:
         cx, cy, cw, chh, cs = w - 336, 230, 304, 46, 2
         stripes = [(700, 56, ORANGE, 1), (772, 18, LIME, 1), (806, 120, CYAN, 0.16)]
         slope, speed_y = 130, (284, 291)
-        ms, mx, my = 7, 668, 62
-        bub = (586, 56, 2)
         stk = (448, 48, 2)
-        sparks = [(640, 200, 4, LIME, 0), (812, 84, 4, CYAN, 0.55), (650, 66, 3, WHITE, 0.3), (806, 196, 3, ORANGE, 0.8)]
 
     b = BANNER
     parts = [
@@ -247,26 +240,7 @@ def banner(mobile: bool) -> str:
         "</g>",
     ]
 
-    # 말풍선 + 미니미 + 반짝이
-    bx_, by_, bs_ = bub
-    bw_, bh_ = text_width(b["bubble"], bs_) + 8 * bs_, 7 * bs_ + 6 * bs_
-    parts += [
-        rect(bx_, by_, bw_, bh_, WHITE),
-        rect(bx_ + bw_, by_ + bh_ / 2 - bs_, 2 * bs_, 2 * bs_, WHITE),       # 꼬리
-        rect(bx_ + bw_ + 2 * bs_, by_ + bh_ / 2, 2 * bs_, 2 * bs_, WHITE),
-        pixel_text(b["bubble"], bx_ + 4 * bs_, by_ + 3 * bs_, bs_, INK),
-        minimi(mx, my, ms),
-    ]
-    parts += [sparkle(*s) for s in sparks]
-    return svg_doc(w, h, f'{b["title"]} — {b["tagline"]}', "".join(parts), minimi_css(ms))
-
-
-def dexter_card() -> str:
-    """카탈로그용 미니미 단독 카드."""
-    s, w, h = 8, 200, 220
-    body = plate(0.5, 0.5, w - 1, h - 1, 14, DEEP, LINE) + minimi((w - 16 * s) / 2, 22, s)
-    body += sparkle(30, 40, 4, LIME) + sparkle(172, 150, 4, CYAN, 0.5)
-    return svg_doc(w, h, "DEXTER minimi", body, minimi_css(s))
+    return svg_doc(w, h, f'{b["title"]} — {b["tagline"]}', "".join(parts))
 
 
 # ── build ───────────────────────────────────────────────────────────────
@@ -317,7 +291,6 @@ def main():
     for k, v in swatches.items():
         (KIT / f"_swatch-{k}.svg").write_text(swatch(v), encoding="utf-8")
     (KIT / "_glyphs.svg").write_text(glyph_sheet(), encoding="utf-8")
-    (KIT / "_dexter.svg").write_text(dexter_card(), encoding="utf-8")
 
     (ROOT / "assets" / "header.svg").write_text(banner(False), encoding="utf-8")
     (ROOT / "assets" / "header-m.svg").write_text(banner(True), encoding="utf-8")
@@ -345,13 +318,6 @@ def write_catalog(wanted, swatches):
         "",
         "- 모서리: 둥근 모서리 없음. 45° 컷 코너만 사용",
         "- 글자: 직접 정의한 5×7 픽셀 폰트 (아래). 시스템 폰트·이모지 사용 안 함",
-        "",
-        "## Character",
-        "",
-        '<img src="./assets/kit/_dexter.svg" alt="DEXTER minimi" width="200">',
-        "",
-        "덱스터 미니미 16×21 도트. 고글 비니 · 윙크 + 메롱 · 하프집 트랙탑 · 와이드 팬츠 · 스케보. "
-        "격자는 `scripts/design.py` 의 `DEXTER`.",
         "",
         "## Pixel font",
         "",

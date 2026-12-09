@@ -17,12 +17,6 @@
 - 모서리: 둥근 모서리 없음. 45° 컷 코너만 사용
 - 글자: 직접 정의한 5×7 픽셀 폰트 (아래). 시스템 폰트·이모지 사용 안 함
 
-## Character
-
-<img src="./assets/kit/_dexter.svg" alt="DEXTER minimi" width="200">
-
-덱스터 미니미 16×21 도트. 고글 비니 · 윙크 + 메롱 · 하프집 트랙탑 · 와이드 팬츠 · 스케보. 격자는 `scripts/design.py` 의 `DEXTER`.
-
 ## Pixel font
 
 <img src="./assets/kit/_glyphs.svg" alt="pixel font glyphs">
