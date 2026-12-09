@@ -10,7 +10,7 @@
     <text x="376" y="96" font-size="14" font-weight="700" fill="#ffffff" text-anchor="end">1</text>
     <rect x="24" y="112" width="10" height="10" rx="2" fill="#ff6b35"/>
     <text x="44" y="122" font-size="14" fill="#9ca3af">Commits (last year)</text>
-    <text x="376" y="122" font-size="14" font-weight="700" fill="#ffffff" text-anchor="end">145</text>
+    <text x="376" y="122" font-size="14" font-weight="700" fill="#ffffff" text-anchor="end">134</text>
     <rect x="24" y="138" width="10" height="10" rx="2" fill="#22d3ee"/>
     <text x="44" y="148" font-size="14" fill="#9ca3af">Pull Requests</text>
     <text x="376" y="148" font-size="14" font-weight="700" fill="#ffffff" text-anchor="end">0</text>
