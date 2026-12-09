@@ -17,12 +17,9 @@
 | **SIDE QUEST** | 🏄 Surfing · 🛹 Skateboarding · 🏊 Swimming · 🏃 Running |
 <br/>
 
-## 📊 STATS
+## 🌱 CONTRIBUTIONS
 
-<p>
-  <img width="400" alt="GitHub Stats" src="./assets/stats.svg"/>
-  <img width="400" alt="Top Languages" src="./assets/langs.svg"/>
-</p>
+<img src="./assets/contrib.svg" alt="GitHub contributions in the last year" width="100%"/>
 
 <br/>
 
