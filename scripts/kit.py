@@ -26,7 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from design import (CYAN, DEEP, DIM, GLYPHS, INK, LIME, LINE, MUTED, ORANGE, WHITE,  # noqa: E402
-                    n, pixel_text, plate, rect, svg_doc, text_width)
+                    n, pixel_icon, pixel_text, plate, rect, svg_doc, text_width)
 
 ROOT = Path(__file__).resolve().parent.parent
 KIT = ROOT / "assets" / "kit"
@@ -38,7 +38,6 @@ BANNER = {
     "title": "DEXTER",
     "tagline": "BUILD. BREAK. REMATCH.",
     "chip": "COMMITS ▲ NEVER STOP",
-    "sticker": "NO.09",
 }
 
 CHIP_ACCENT = {"lang": LIME, "front": CYAN, "back": ORANGE, "sport": WHITE, "tool": MUTED}
@@ -80,14 +79,95 @@ def title(index: str, label: str) -> str:
     return svg_doc(w, h, label, body)
 
 
-def chip(cat: str, label: str) -> str:
-    h, ts = 32, 2
-    w = 30 + text_width(label, ts) + 14
-    body = (
-        plate(0.5, 0.5, w - 1, h - 1, 8, DEEP, LINE)
-        + rect(12, 12, 8, 8, CHIP_ACCENT.get(cat, WHITE))
-        + pixel_text(label, 30, (h - 14) / 2, ts, WHITE)
-    )
+# 종목 칩 도트 아이콘 (16x16, 문자 → 색은 design.ICON_PAL)
+SPORT_ICONS = {
+    "surfing": [
+        ".......OO.......",
+        "......OOOO......",
+        "......OWOO......",
+        ".....OOWOOo.....",
+        ".....YYYYYY.....",
+        ".....OOWOOo.....",
+        ".....OOWOOo.....",
+        ".....OOWOOo.....",
+        ".....OOWOOo.....",
+        ".....OOWOOo.....",
+        ".....OOWOOo.....",
+        "......OWOo......",
+        "..W...OOOo...W..",
+        ".CCC.W.oo.WCCCC.",
+        "CCCCCCCCCCCCCCCC",
+        "cccccccccccccccc",
+    ],
+    "skateboarding": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "O..............O",
+        "OO............OO",
+        ".OOOOOOOOOOOOOO.",
+        ".YoooooooooooYo.",
+        "..oooooooooooo..",
+        "....gGG..GGg....",
+        "...CCC....CCC...",
+        "...CWC....CWC...",
+        "...CCC....CCC...",
+        "................",
+        "................",
+    ],
+    "swimming": [
+        "................",
+        "...........SS...",
+        "..........SSs...",
+        ".........SSs....",
+        "...OOOO..Ss.....",
+        "..OOWOOO.Ss.....",
+        ".OOOOOOOOSs.....",
+        ".OOOOOOOOs......",
+        ".gCCgCCgS.......",
+        ".SSSSSSSs.......",
+        "C.SSSSSs..CC..C.",
+        "CCC.sss.CCCCCCCC",
+        "CCCCCCCCCCCCCCCC",
+        "cCCCcCCCcCCCcCCC",
+        "cccccccccccccccc",
+        "................",
+    ],
+    "running": [
+        "................",
+        "................",
+        "................",
+        "...LLLL.........",
+        "..LWLLLL........",
+        "..LLLLLLL.......",
+        "..LLLLWLWL......",
+        "..LLLLLWLWL.....",
+        ".LLLLLLLLWLLL...",
+        ".LLOOOLLLLLLLLL.",
+        ".LLLOOOOLLLLLLLL",
+        ".LLLLLLLLLLLLLLL",
+        ".WWWWWWWWWWWWWWW",
+        "..GgGgGgGgGgGgG.",
+        "................",
+        "................",
+    ],
+}
+
+
+def chip(cat: str, label: str, slug: str = "") -> str:
+    icon = SPORT_ICONS.get(slug) if cat == "sport" else None
+    ts = 2
+    if icon:
+        h, ds = 36, 1.5                      # 아이콘 24px (16칸 x 1.5)
+        tx = 10 + 16 * ds + 8
+        mark = pixel_icon(icon, 10, (h - 16 * ds) / 2, ds)
+    else:
+        h, tx = 32, 30
+        mark = rect(12, 12, 8, 8, CHIP_ACCENT.get(cat, WHITE))
+    w = tx + text_width(label, ts) + 14
+    body = plate(0.5, 0.5, w - 1, h - 1, 8, DEEP, LINE) + mark + pixel_text(label, tx, (h - 14) / 2, ts, WHITE)
     return svg_doc(w, h, label, body)
 
 
@@ -145,7 +225,6 @@ def banner(mobile: bool) -> str:
         cx, cy, cw, chh, cs = 24, 226, 392, 40, 1.75
         stripes = [(330, 30, ORANGE, 1), (370, 10, LIME, 1), (388, 80, CYAN, 0.16)]
         slope, speed_y = 110, (276, 282)
-        stk = (214, 44, 1.5)               # 스티커
     else:
         w, h, bar_h, hs = 880, 300, 36, 2
         ts, gap, tx, ty, sh = 14, 3, 40, 70, 14
@@ -155,7 +234,6 @@ def banner(mobile: bool) -> str:
         cx, cy, cw, chh, cs = w - 336, 230, 304, 46, 2
         stripes = [(700, 56, ORANGE, 1), (772, 18, LIME, 1), (806, 120, CYAN, 0.16)]
         slope, speed_y = 130, (284, 291)
-        stk = (448, 48, 2)
 
     b = BANNER
     parts = [
@@ -229,17 +307,6 @@ def banner(mobile: bool) -> str:
         f'fill="none" stroke="{LINE}"/>',
     ]
 
-    # 등번호 스티커: 제목 모서리에 비뚤게 (선 밖으로 칠하기)
-    sx, sy, ss = stk
-    sw_, sh_ = text_width(b["sticker"], ss) + 8 * ss, 7 * ss + 6 * ss
-    parts += [
-        f'<g transform="rotate(-8 {n(sx + sw_ / 2)} {n(sy + sh_ / 2)})">',
-        rect(sx + ss, sy + ss, sw_, sh_, INK),
-        rect(sx, sy, sw_, sh_, ORANGE),
-        pixel_text(b["sticker"], sx + 4 * ss, sy + 3 * ss, ss, INK),
-        "</g>",
-    ]
-
     return svg_doc(w, h, f'{b["title"]} — {b["tagline"]}', "".join(parts))
 
 
@@ -255,8 +322,8 @@ def attr(tag_html: str, name: str) -> str | None:
 def make(name: str, alt: str) -> str:
     if m := re.fullmatch(r"title-(\d+)-[a-z0-9-]+", name):
         return title(m.group(1), check(alt, name))
-    if m := re.fullmatch(r"chip-(lang|front|back|sport|tool)-[a-z0-9-]+", name):
-        return chip(m.group(1), check(alt, name))
+    if m := re.fullmatch(r"chip-(lang|front|back|sport|tool)-([a-z0-9-]+)", name):
+        return chip(m.group(1), check(alt, name), m.group(2))
     if m := re.fullmatch(r"tag-([a-z0-9-]+)", name):
         return tag(m.group(1), check(alt, name))
     if re.fullmatch(r"label-[a-z0-9-]+", name):

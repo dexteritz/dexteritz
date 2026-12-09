@@ -142,6 +142,32 @@ def pixel_text(s: str, x: float, y: float, scale: float, fill: str, *, anchor: s
 
 
 # ── pixel art ───────────────────────────────────────────────────────────
+# ── 도트 아이콘 ─────────────────────────────────────────────────────────
+ICON_PAL = {
+    "W": WHITE, "O": ORANGE, "o": "#c4471c", "L": LIME, "C": CYAN, "c": "#1677c9",
+    "S": "#ffd2b0", "s": "#e0a27a", "G": MUTED, "g": "#4a5372", "Y": "#ffd23f",
+}
+
+
+def pixel_icon(rows: list[str], x: float, y: float, s: float) -> str:
+    """문자 격자 → 도트. 같은 색 가로 연속은 한 rect 로 합친다."""
+    out = []
+    for r, row in enumerate(rows):
+        c = 0
+        while c < len(row):
+            ch = row[c]
+            if ch == ".":
+                c += 1
+                continue
+            e = c
+            while e < len(row) and row[e] == ch:
+                e += 1
+            out.append(f'<rect x="{n(x + c * s)}" y="{n(y + r * s)}" width="{n((e - c) * s)}" '
+                       f'height="{n(s)}" fill="{ICON_PAL[ch]}"/>')
+            c = e
+    return "".join(out)
+
+
 def chamfer(x: float, y: float, w: float, h: float, c: float) -> str:
     """왼쪽 위·오른쪽 아래를 45도로 자른 사각형의 points."""
     pts = [(x + c, y), (x + w, y), (x + w, y + h - c), (x + w - c, y + h), (x, y + h), (x, y + c)]
