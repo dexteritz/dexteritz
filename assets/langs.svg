@@ -4,30 +4,30 @@
     <text x="24" y="36" font-size="17" font-weight="700" fill="#c6ff3d">Top Languages</text>
     <clipPath id="bar"><rect x="24" y="52" width="352" height="10" rx="5"/></clipPath>
     <g clip-path="url(#bar)">
-      <rect x="24.00" y="52" width="176.29" height="10" fill="#3178c6"/>
-      <rect x="200.29" y="52" width="124.53" height="10" fill="#00B4AB"/>
-      <rect x="324.81" y="52" width="14.23" height="10" fill="#663399"/>
-      <rect x="339.04" y="52" width="11.72" height="10" fill="#f34b7d"/>
-      <rect x="350.76" y="52" width="9.52" height="10" fill="#DA3434"/>
-      <rect x="360.29" y="52" width="7.18" height="10" fill="#f1e05a"/>
-      <rect x="367.47" y="52" width="3.55" height="10" fill="#e34c26"/>
-      <rect x="371.02" y="52" width="2.02" height="10" fill="#701516"/>
+      <rect x="24.00" y="52" width="208.20" height="10" fill="#00B4AB"/>
+      <rect x="232.20" y="52" width="63.45" height="10" fill="#3178c6"/>
+      <rect x="295.65" y="52" width="19.65" height="10" fill="#663399"/>
+      <rect x="315.30" y="52" width="19.60" height="10" fill="#f34b7d"/>
+      <rect x="334.90" y="52" width="15.92" height="10" fill="#DA3434"/>
+      <rect x="350.83" y="52" width="11.15" height="10" fill="#f1e05a"/>
+      <rect x="361.98" y="52" width="5.69" height="10" fill="#e34c26"/>
+      <rect x="367.67" y="52" width="3.37" height="10" fill="#701516"/>
     </g>
-    <circle cx="29" cy="85" r="5" fill="#3178c6"/>
-    <text x="42" y="90" font-size="13" fill="#ffffff">TypeScript <tspan fill="#9ca3af">50.1%</tspan></text>
-    <circle cx="209" cy="85" r="5" fill="#00B4AB"/>
-    <text x="222" y="90" font-size="13" fill="#ffffff">Dart <tspan fill="#9ca3af">35.4%</tspan></text>
+    <circle cx="29" cy="85" r="5" fill="#00B4AB"/>
+    <text x="42" y="90" font-size="13" fill="#ffffff">Dart <tspan fill="#9ca3af">59.1%</tspan></text>
+    <circle cx="209" cy="85" r="5" fill="#3178c6"/>
+    <text x="222" y="90" font-size="13" fill="#ffffff">TypeScript <tspan fill="#9ca3af">18.0%</tspan></text>
     <circle cx="29" cy="109" r="5" fill="#663399"/>
-    <text x="42" y="114" font-size="13" fill="#ffffff">CSS <tspan fill="#9ca3af">4.0%</tspan></text>
+    <text x="42" y="114" font-size="13" fill="#ffffff">CSS <tspan fill="#9ca3af">5.6%</tspan></text>
     <circle cx="209" cy="109" r="5" fill="#f34b7d"/>
-    <text x="222" y="114" font-size="13" fill="#ffffff">C++ <tspan fill="#9ca3af">3.3%</tspan></text>
+    <text x="222" y="114" font-size="13" fill="#ffffff">C++ <tspan fill="#9ca3af">5.6%</tspan></text>
     <circle cx="29" cy="133" r="5" fill="#DA3434"/>
-    <text x="42" y="138" font-size="13" fill="#ffffff">CMake <tspan fill="#9ca3af">2.7%</tspan></text>
+    <text x="42" y="138" font-size="13" fill="#ffffff">CMake <tspan fill="#9ca3af">4.5%</tspan></text>
     <circle cx="209" cy="133" r="5" fill="#f1e05a"/>
-    <text x="222" y="138" font-size="13" fill="#ffffff">JavaScript <tspan fill="#9ca3af">2.0%</tspan></text>
+    <text x="222" y="138" font-size="13" fill="#ffffff">JavaScript <tspan fill="#9ca3af">3.2%</tspan></text>
     <circle cx="29" cy="157" r="5" fill="#e34c26"/>
-    <text x="42" y="162" font-size="13" fill="#ffffff">HTML <tspan fill="#9ca3af">1.0%</tspan></text>
+    <text x="42" y="162" font-size="13" fill="#ffffff">HTML <tspan fill="#9ca3af">1.6%</tspan></text>
     <circle cx="209" cy="157" r="5" fill="#701516"/>
-    <text x="222" y="162" font-size="13" fill="#ffffff">Ruby <tspan fill="#9ca3af">0.6%</tspan></text>
+    <text x="222" y="162" font-size="13" fill="#ffffff">Ruby <tspan fill="#9ca3af">1.0%</tspan></text>
   </g>
 </svg>
