@@ -12,6 +12,8 @@ if git diff --cached --quiet; then
   exit 0
 fi
 git commit -q -m "$msg"
-git pull --rebase -q   # 자동 갱신 봇 커밋이 먼저 올라가 있어도 안전하게
+# 자동 갱신 봇이 먼저 커밋해 둔 생성 파일(SVG 등)과 겹치면 내 수정 쪽을 우선
+# (생성 파일은 push 후 Actions 가 다시 만들어 주므로 안전)
+git pull --rebase -X theirs -q
 git push -q
 echo "배포 완료: https://github.com/Dolmaeng"
