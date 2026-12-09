@@ -6,13 +6,7 @@
 
 <br/>
 
-<img src="./assets/stats.svg" alt="Dexter's GitHub Stats" width="400"/>
-
-<br/>
-
-## 🌱 CONTRIBUTIONS
-
-<img src="./assets/contrib.svg" alt="GitHub contributions in the last year" width="100%"/>
+<img src="./assets/stats.svg" alt="Dexter's GitHub Stats" width="100%"/>
 
 <br/>
 
