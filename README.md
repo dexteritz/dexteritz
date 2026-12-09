@@ -14,7 +14,7 @@
 | **CLASS** | Full-stack Ranger (Web · App · Chrome Extension) |
 | **HOME BASE** | 📍 Seoul |
 | **MAIN QUEST** | 내 X 타임라인을 안전하게 청소하는 크롬 확장 [tweet-sweep-2](https://github.com/Dolmaeng/tweet-sweep-2) |
-| **SIDE QUEST** | 🏄 Surfing · 🛹 Skateboarding · 🏊 Swimming |
+| **SIDE QUEST** | 🏄 Surfing · 🛹 Skateboarding · 🏊 Swimming · 🏃 Running |
 <br/>
 
 ## 📊 STATS
@@ -57,9 +57,10 @@
 
 ## 🏅 TRAINING LOG
 
-- 🏄 **Surfing** — 파도는 매번 새 스테이지
-- 🛹 **Skateboarding** — 넘어진 횟수 = 경험치
-- 🏊 **Swimming** — 코드 막힐 때 쓰는 리셋 버튼
+- 🏄 **Surfing** — 파도 기다리는 시간까지 훈련
+- 🛹 **Skateboarding** — 넘어지면서 배우는 중
+- 🏊 **Swimming** — 물에 들어가면 머리가 맑아짐
+- 🏃 **Running** — 일단 나가서 뛰기
 
 <!-- 기록이 생기면 여기에 추가 (예: 🥇 대회/완주/신기록, 🎯 올해 목표) -->
 
