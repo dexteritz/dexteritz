@@ -22,7 +22,11 @@ from design import (CYAN, DIM, LIME, LINE, MUTED, ORANGE, WHITE, header_bar, n, 
 LOGIN = sys.argv[1] if len(sys.argv) > 1 else "dexteritz"
 ROOT = Path(__file__).resolve().parent.parent
 DISPLAY_NAME = "DEXTER"  # 카드 제목에 보이는 이름
-EXCLUDE_LANGS = {"Jupyter Notebook"}  # 노트북 출력물 용량 때문에 비율이 왜곡됨
+EXCLUDE_LANGS = {
+    "Jupyter Notebook",  # 노트북 출력물 용량 때문에 비율이 왜곡됨
+    # Flutter 가 자동 생성하는 플랫폼 설정 코드 (직접 짠 코드가 아님)
+    "C", "C++", "CMake", "Ruby", "Swift", "Objective-C", "Kotlin",
+}
 LEVEL_COLORS = {
     "NONE": DIM,
     "FIRST_QUARTILE": "#3b5a1f",
