@@ -12,6 +12,7 @@ from pathlib import Path
 
 LOGIN = sys.argv[1] if len(sys.argv) > 1 else "Dolmaeng"
 ROOT = Path(__file__).resolve().parent.parent
+DISPLAY_NAME = "Dexter"  # 카드 제목에 보이는 이름
 BG, BORDER, TITLE, TEXT, MUTED = "#0a0e1a", "#1f2a48", "#c6ff3d", "#ffffff", "#9ca3af"
 FONT = "'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif"
 # 노트북 출력물 용량 때문에 비율이 왜곡되는 언어는 제외
@@ -76,7 +77,7 @@ def stats_svg(u):
         body.append(f'    <rect x="24" y="{y - 10}" width="10" height="10" rx="2" fill="{color}"/>')
         body.append(f'    <text x="44" y="{y}" font-size="14" fill="{MUTED}">{html.escape(label)}</text>')
         body.append(f'    <text x="376" y="{y}" font-size="14" font-weight="700" fill="{TEXT}" text-anchor="end">{val:,}</text>')
-    return card(400, 190, f"{LOGIN}'s GitHub Stats", "\n".join(body))
+    return card(400, 190, f"{DISPLAY_NAME}'s GitHub Stats", "\n".join(body))
 
 
 def langs_svg(u):
