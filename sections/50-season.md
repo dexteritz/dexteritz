@@ -1,8 +1,8 @@
 ## 🏅 TRAINING LOG
 
-- 🏄 **Surfing** — 파도 기다리는 시간까지 훈련
-- 🛹 **Skateboarding** — 넘어지면서 배우는 중
-- 🏊 **Swimming** — 물에 들어가면 머리가 맑아짐
-- 🏃 **Running** — 일단 나가서 뛰기
+- 🏄 **Surfing**
+- 🛹 **Skateboarding**
+- 🏊 **Swimming**
+- 🏃 **Running**
 
 <!-- 기록이 생기면 여기에 추가 (예: 🥇 대회/완주/신기록, 🎯 올해 목표) -->
