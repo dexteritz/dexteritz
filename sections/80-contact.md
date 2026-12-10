@@ -1,5 +1,8 @@
 <div align="center">
-<img src="./assets/kit/btn-press-start-to-collab.svg" alt="PRESS START TO COLLAB">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/kit/btn-press-start-to-collab-still.svg">
+  <img src="./assets/kit/btn-press-start-to-collab.svg" alt="PRESS START TO COLLAB">
+</picture>
 </div>
 
 <!--

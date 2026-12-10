@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from design import (CYAN, DIM, LIME, LINE, MUTED, ORANGE, WHITE, header_bar, n, panel,  # noqa: E402
-                    pixel_text, rect, svg_doc, text_width)
+                    pixel_text, rect, still, svg_doc, text_width)
 
 LOGIN = sys.argv[1] if len(sys.argv) > 1 else "dexteritz"
 ROOT = Path(__file__).resolve().parent.parent
@@ -217,8 +217,10 @@ def main():
     assets.mkdir(exist_ok=True)
     for mobile, suffix in ((False, ""), (True, "-m")):
         (assets / f"stats{suffix}.svg").write_text(stats_svg(u, mobile), encoding="utf-8")
-        (assets / f"langs{suffix}.svg").write_text(langs_svg(u, mobile), encoding="utf-8")
-    print("wrote assets/stats(-m).svg, assets/langs(-m).svg")
+        langs = langs_svg(u, mobile)
+        (assets / f"langs{suffix}.svg").write_text(langs, encoding="utf-8")
+        (assets / f"langs{suffix}-still.svg").write_text(still(langs), encoding="utf-8")
+    print("wrote assets/stats(-m).svg, assets/langs(-m)(-still).svg")
 
 
 if __name__ == "__main__":

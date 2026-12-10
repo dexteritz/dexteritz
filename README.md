@@ -1,6 +1,8 @@
 <div align="center">
 <picture>
-  <source media="(max-width: 600px)" srcset="./assets/header-m.svg">
+  <source media="(max-width: 768px) and (prefers-reduced-motion: reduce)" srcset="./assets/header-m-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/header-still.svg">
+  <source media="(max-width: 768px)" srcset="./assets/header-m.svg">
   <img src="./assets/header.svg" alt="DEXTER — Build. Break. Rematch." width="100%">
 </picture>
 </div>
@@ -8,7 +10,7 @@
 <br/>
 
 <picture>
-  <source media="(max-width: 600px)" srcset="./assets/stats-m.svg">
+  <source media="(max-width: 768px)" srcset="./assets/stats-m.svg">
   <img src="./assets/stats.svg" alt="Dexter's GitHub Stats" width="100%">
 </picture>
 
@@ -27,7 +29,9 @@
 <br/>
 
 <picture>
-  <source media="(max-width: 600px)" srcset="./assets/langs-m.svg">
+  <source media="(max-width: 768px) and (prefers-reduced-motion: reduce)" srcset="./assets/langs-m-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/langs-still.svg">
+  <source media="(max-width: 768px)" srcset="./assets/langs-m.svg">
   <img src="./assets/langs.svg" alt="Top Languages" width="100%">
 </picture>
 
@@ -75,7 +79,10 @@
 <br/>
 
 <div align="center">
-<img src="./assets/kit/btn-press-start-to-collab.svg" alt="PRESS START TO COLLAB">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/kit/btn-press-start-to-collab-still.svg">
+  <img src="./assets/kit/btn-press-start-to-collab.svg" alt="PRESS START TO COLLAB">
+</picture>
 </div>
 
 <!--

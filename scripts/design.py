@@ -203,6 +203,11 @@ def svg_doc(w: float, h: float, label: str, body: str, css: str = "") -> str:
     )
 
 
+def still(svg: str) -> str:
+    """정지 버전: 애니메이션을 모두 끈 SVG (움직임 줄이기 설정용 <picture> source)."""
+    return svg.replace("<style>", "<style>*{animation:none!important}", 1)
+
+
 def panel(w: float, h: float, c: float = 16) -> str:
     """큰 카드의 바탕: 컷 코너 면 + 모서리 브래킷."""
     k = 14

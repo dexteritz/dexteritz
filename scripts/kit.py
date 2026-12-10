@@ -26,7 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from design import (CYAN, DEEP, DIM, GLYPHS, INK, LIME, LINE, MUTED, ORANGE, WHITE,  # noqa: E402
-                    n, pixel_icon, pixel_text, plate, rect, svg_doc, text_width)
+                    n, pixel_icon, pixel_text, plate, rect, still, svg_doc, text_width)
 
 ROOT = Path(__file__).resolve().parent.parent
 KIT = ROOT / "assets" / "kit"
@@ -348,9 +348,13 @@ def main():
             wanted.setdefault(m.group(1), (alt, md.name))
 
     for name, (alt, _) in wanted.items():
-        (KIT / f"{name}.svg").write_text(make(name, alt), encoding="utf-8")
+        svg = make(name, alt)
+        (KIT / f"{name}.svg").write_text(svg, encoding="utf-8")
+        if "animation:" in svg.split("</style>")[0].split("@media")[0] and name.startswith("btn-"):
+            (KIT / f"{name}-still.svg").write_text(still(svg), encoding="utf-8")   # 움직임 줄이기용
     for old in KIT.glob("*.svg"):
-        if old.stem not in wanted and not old.stem.startswith("_"):
+        base = old.stem.removesuffix("-still")
+        if base not in wanted and not old.stem.startswith("_"):
             old.unlink()
 
     # 토큰 견본 + 글리프 시트
@@ -359,8 +363,10 @@ def main():
         (KIT / f"_swatch-{k}.svg").write_text(swatch(v), encoding="utf-8")
     (KIT / "_glyphs.svg").write_text(glyph_sheet(), encoding="utf-8")
 
-    (ROOT / "assets" / "header.svg").write_text(banner(False), encoding="utf-8")
-    (ROOT / "assets" / "header-m.svg").write_text(banner(True), encoding="utf-8")
+    for mobile, sfx in ((False, ""), (True, "-m")):
+        svg = banner(mobile)
+        (ROOT / "assets" / f"header{sfx}.svg").write_text(svg, encoding="utf-8")
+        (ROOT / "assets" / f"header{sfx}-still.svg").write_text(still(svg), encoding="utf-8")
     write_catalog(wanted, swatches)
     print(f"[kit] {len(wanted)} components + banner + DESIGN.md")
 
